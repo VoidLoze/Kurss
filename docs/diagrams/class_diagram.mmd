@@ -1,0 +1,42 @@
+classDiagram
+    class RateLimiter {
+        <<abstract>>
+        +check(key: str) RateLimitResult
+    }
+
+    class TokenBucketLimiter {
+        -capacity: int
+        -refill_rate: float
+        +check(key: str) RateLimitResult
+    }
+
+    class SlidingWindowLimiter {
+        -max_requests: int
+        -window_seconds: int
+        +check(key: str) RateLimitResult
+    }
+
+    class RateLimitResult {
+        +allowed: bool
+        +limit: int
+        +remaining: int
+        +retry_after: float
+        +strategy: str
+    }
+
+    class MetricsCollector {
+        +record_request()
+        +record_rate_limit()
+        +record_auth_failure()
+        +prometheus_metrics()
+    }
+
+    class RouteConfig {
+        +prefix: str
+        +target_url: str
+        +requires_auth: bool
+    }
+
+    RateLimiter <|-- TokenBucketLimiter
+    RateLimiter <|-- SlidingWindowLimiter
+    RateLimiter ..> RateLimitResult : returns

@@ -1,0 +1,12 @@
+flowchart LR
+    subgraph docker [Docker Compose]
+        GW[api-gateway container]
+        GW --> U[users :8001]
+        GW --> P[products :8002]
+    end
+
+    DEV[Разработчик] -->|git push| GH[GitHub]
+    GH -->|CI| ACTIONS[GitHub Actions]
+    ACTIONS --> TEST[pytest]
+    ACTIONS --> SAST[bandit]
+    ACTIONS --> SCA[pip-audit]

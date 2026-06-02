@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph clients [Клиенты]
+        WEB[Web / Mobile]
+        CLI[curl / Postman]
+    end
+
+    subgraph gateway_layer [API Gateway :8000]
+        AUTH[JWT Auth]
+        RL[Rate Limiter]
+        PROXY[Reverse Proxy]
+        MET[Metrics Collector]
+    end
+
+    subgraph backends [Backend Services]
+        USERS[Users Service :8001]
+        PRODUCTS[Products Service :8002]
+    end
+
+    subgraph observability [Observability]
+        PROM[Prometheus /metrics]
+        SUMMARY[JSON Summary]
+    end
+
+    WEB --> AUTH
+    CLI --> AUTH
+    AUTH --> RL
+    RL --> PROXY
+    PROXY --> USERS
+    PROXY --> PRODUCTS
+    MET --> PROM
+    MET --> SUMMARY

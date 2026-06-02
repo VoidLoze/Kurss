@@ -1,0 +1,19 @@
+services:
+  api-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+      - "8001:8001"
+      - "8002:8002"
+    environment:
+      JWT_SECRET: course-project-secret-key
+      USERS_SERVICE_URL: http://localhost:8001
+      PRODUCTS_SERVICE_URL: http://localhost:8002
+      RATE_LIMIT_STRATEGY: token_bucket
+      TOKEN_BUCKET_CAPACITY: 10
+      TOKEN_BUCKET_REFILL_RATE: 2.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3

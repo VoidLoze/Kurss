@@ -1,0 +1,58 @@
+/Users/nikitanovikov/Desktop/kursachForRepet/.venv/lib/python3.9/site-packages/pytest_asyncio/plugin.py:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.3.4, pluggy-1.6.0 -- /Users/nikitanovikov/Desktop/kursachForRepet/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/nikitanovikov/Desktop/kursachForRepet
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.12.1, cov-6.0.0, asyncio-0.25.0
+asyncio: mode=auto, asyncio_default_fixture_loop_scope=None
+collecting ... collected 27 items
+
+tests/test_auth.py::TestAuth::test_authenticate_valid_user PASSED        [  3%]
+tests/test_auth.py::TestAuth::test_authenticate_invalid_password PASSED  [  7%]
+tests/test_auth.py::TestAuth::test_authenticate_unknown_user PASSED      [ 11%]
+tests/test_auth.py::TestAuth::test_create_and_decode_token PASSED        [ 14%]
+tests/test_auth.py::TestAuth::test_decode_invalid_token PASSED           [ 18%]
+tests/test_auth.py::TestAuth::test_resolve_user_from_header PASSED       [ 22%]
+tests/test_auth.py::TestAuth::test_resolve_user_missing_header PASSED    [ 25%]
+tests/test_auth.py::TestAuth::test_expired_token PASSED                  [ 29%]
+tests/test_gateway.py::test_users_service_health PASSED                  [ 33%]
+tests/test_gateway.py::test_products_service_list PASSED                 [ 37%]
+tests/test_gateway.py::test_gateway_health PASSED                        [ 40%]
+tests/test_gateway.py::test_gateway_login PASSED                         [ 44%]
+tests/test_gateway.py::test_gateway_login_invalid PASSED                 [ 48%]
+tests/test_gateway.py::test_gateway_unknown_route PASSED                 [ 51%]
+tests/test_gateway.py::test_gateway_metrics_summary PASSED               [ 55%]
+tests/test_integration.py::test_protected_route_without_token PASSED     [ 59%]
+tests/test_integration.py::test_protected_route_with_token PASSED        [ 62%]
+tests/test_proxy.py::test_find_route_users PASSED                        [ 66%]
+tests/test_proxy.py::test_find_route_nested PASSED                       [ 70%]
+tests/test_proxy.py::test_find_route_unknown PASSED                      [ 74%]
+tests/test_proxy.py::test_build_target_url PASSED                        [ 77%]
+tests/test_rate_limit.py::TestTokenBucket::test_allows_requests_within_capacity PASSED [ 81%]
+tests/test_rate_limit.py::TestTokenBucket::test_rejects_when_empty PASSED [ 85%]
+tests/test_rate_limit.py::TestTokenBucket::test_refills_over_time PASSED [ 88%]
+tests/test_rate_limit.py::TestTokenBucketLimiter::test_isolated_per_key PASSED [ 92%]
+tests/test_rate_limit.py::TestSlidingWindowLimiter::test_limits_requests_in_window PASSED [ 96%]
+tests/test_rate_limit.py::TestSlidingWindowLimiter::test_resets_after_window PASSED [100%]
+
+---------- coverage: platform darwin, python 3.9.6-final-0 -----------
+Name                    Stmts   Miss  Cover   Missing
+-----------------------------------------------------
+gateway/__init__.py         0      0   100%
+gateway/auth.py            41      4    90%   70, 80-86
+gateway/config.py          16      0   100%
+gateway/main.py           101     12    88%   19, 34, 68-70, 105, 110, 135, 138, 162-169
+gateway/metrics.py         43      3    93%   62-63, 74
+gateway/proxy.py           38     14    63%   60, 68-89
+gateway/rate_limit.py      82      1    99%   23
+-----------------------------------------------------
+TOTAL                     321     34    89%
+Coverage HTML written to dir docs/reports/coverage
+
+
+============================== 27 passed in 5.15s ==============================

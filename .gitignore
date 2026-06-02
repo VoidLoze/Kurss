@@ -1,0 +1,13 @@
+.env
+.venv/
+.idea/
+.pip-audit-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+docs/reports/coverage/
+.DS_Store
+methodology_extracted.txt

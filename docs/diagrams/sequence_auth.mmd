@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant C as Клиент
+    participant G as API Gateway
+    participant RL as Rate Limiter
+    participant A as Auth Module
+    participant B as Backend Service
+
+    C->>G: POST /auth/login {username, password}
+    G->>A: authenticate_user()
+    A-->>G: JWT access_token
+    G-->>C: 200 {access_token}
+
+    C->>G: GET /api/users + Bearer token
+    G->>RL: check(client_key)
+    alt лимит превышен
+        RL-->>G: allowed=false
+        G-->>C: 429 Too Many Requests
+    else лимит не превышен
+        RL-->>G: allowed=true
+        G->>A: resolve_user_from_header()
+        A-->>G: user payload
+        G->>B: proxy GET /
+        B-->>G: 200 JSON
+        G-->>C: 200 + X-RateLimit headers
+    end

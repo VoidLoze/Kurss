@@ -1,0 +1,10 @@
+/Users/nikitanovikov/Desktop/kursachForRepet/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Found 5 known vulnerabilities in 3 packages
+Name          Version ID                  Fix Versions
+------------- ------- ------------------- ------------
+pytest        8.3.4   GHSA-6w46-j5rx-g56g 9.0.3
+starlette     0.45.3  PYSEC-2026-161      1.0.1
+starlette     0.45.3  GHSA-2c2j-9gv5-cj73 0.47.2
+starlette     0.45.3  GHSA-7f5h-v6xp-fcq8 0.49.1
+python-dotenv 1.2.1   GHSA-mf9w-mj56-hr94 1.2.2
