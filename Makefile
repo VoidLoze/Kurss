@@ -22,3 +22,6 @@ docker-up:
 
 docker-down:
 	docker compose down
+
+docx:
+	python scripts/generate_docx.py

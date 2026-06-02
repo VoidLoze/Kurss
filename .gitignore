@@ -1,5 +1,6 @@
 .env
 .venv/
+.idea/
 .pip-audit-cache/
 __pycache__/
 *.py[cod]
